@@ -1,0 +1,78 @@
+:root{
+  --bg:#0d0b1e; --bg2:#171233; --card:#1d1840; --cell:#241d52; --cell2:#2b2260;
+  --ink:#f4f1ff; --muted:#a79fe0; --accent:#ffd23f; --pink:#ff5d8f; --teal:#3ee6c4; --violet:#8b7bff;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#33247a 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#4a1450 0,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 60px}
+header.hero{text-align:center;padding:10px 4px 4px}
+.logo{font-size:clamp(38px,11vw,54px);font-weight:900;letter-spacing:.5px;line-height:1;background:linear-gradient(92deg,var(--accent),var(--pink) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);margin:6px 0 2px;font-size:15px}
+.tagline b{color:var(--ink)}
+h2{font-size:19px;margin:26px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-weight:700;color:#171233;background:var(--accent);transition:transform .08s ease,filter .15s}
+button:active{transform:scale(.97)}
+button.ghost{background:var(--cell2);color:var(--ink);border:1px solid #453a8f}
+button.pink{background:var(--pink);color:#fff}
+button.teal{background:var(--teal)}
+button.small{padding:7px 12px;font-size:13px}
+button.chip{background:var(--cell);color:var(--ink);border:1px solid #3a3178;font-weight:600;font-size:13px;padding:8px 12px}
+button.chip.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+/* Card */
+.cardShell{background:linear-gradient(160deg,#221a55,#191238 60%);border:1px solid #453a8f;border-radius:24px;padding:16px 14px 14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.cardHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cardHead .brand{font-weight:900;letter-spacing:2px;font-size:15px;color:var(--accent)}
+.cardHead .yr{font-weight:800;color:var(--muted);font-size:13px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{aspect-ratio:1/1.18;background:linear-gradient(165deg,var(--cell2),var(--cell));border:1px solid #463b96;border-radius:12px;padding:5px 4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(8px,2.25vw,12px);line-height:1.2;font-weight:600;cursor:pointer;overflow:hidden;overflow-wrap:break-word}
+.cell:hover{border-color:var(--accent)}
+.cell.free{background:linear-gradient(160deg,var(--pink),#b83a6e);border-color:#ff8fb3;color:#fff;font-weight:900;letter-spacing:.3px;font-size:clamp(9px,2.5vw,13px);cursor:default}
+.cell.sel{outline:3px solid var(--accent);outline-offset:1px}
+.cardFoot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:10px}
+.cardFoot b{color:var(--teal)}
+/* Panels */
+.panel{background:var(--card);border:1px solid #352c74;border-radius:var(--radius);padding:16px;margin-top:18px}
+.panel p{color:var(--muted);font-size:14px;line-height:1.5}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.preset{background:var(--cell);border:1px solid #3a3178;color:var(--ink);border-radius:14px;padding:12px;text-align:left;font-weight:700;font-size:14px}
+.preset span{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+/* Quiz */
+.q{margin:14px 0}
+.q h3{font-size:15px;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;background:var(--cell);color:var(--ink);border:1px solid #3a3178;border-radius:12px;padding:11px 13px;margin:6px 0;font-weight:600}
+.opt.on{background:var(--violet);border-color:var(--violet);color:#fff}
+/* Player card */
+.playerCard{display:none;margin-top:14px;background:linear-gradient(165deg,#ffd23f,#ff5d8f 55%,#8b7bff);border-radius:20px;padding:3px}
+.playerCard .inner{background:#171233;border-radius:17px;padding:20px;text-align:center}
+.playerCard .icon{font-size:52px}
+.playerCard .ptag{font-size:26px;font-weight:900;letter-spacing:1px;margin:4px 0}
+.playerCard .pline{color:var(--muted);line-height:1.5;font-size:14px}
+.playerCard .ptrait{margin-top:10px;font-size:13px;color:var(--accent);font-weight:700}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(6,4,18,.78);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--bg2);width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 28px;border-top:1px solid #453a8f}
+.sheet input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #453a8f;background:var(--cell);color:var(--ink);font:inherit;margin:8px 0}
+.tileList{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.tilePick{background:var(--cell);border:1px solid #3a3178;color:var(--ink);border-radius:10px;padding:10px;font-size:13px;font-weight:600;text-align:left;line-height:1.3}
+/* Pro tiers */
+.tiers{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.tier{background:var(--cell);border:1px solid #3a3178;border-radius:14px;padding:14px}
+.tier.featured{border-color:var(--pink)}
+.tierHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tierName{font-weight:900;font-size:16px}
+.tierPrice{font-weight:900;font-size:22px;color:var(--accent)}
+.tierTag{margin:4px 0 8px}
+.tier ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
+.tier ul b{color:var(--ink)}
+a.proBtn{display:block;text-align:center;text-decoration:none;font-weight:700;color:#171233;background:var(--accent);border-radius:999px;padding:11px 16px;transition:transform .08s ease,filter .15s}
+a.proBtn:active{transform:scale(.97)}
+a.proBtn.pink{background:var(--pink);color:#fff}
+a.proBtn.teal{background:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;line-height:1.6}
+.stub{border:1px dashed #55479e;border-radius:12px;padding:12px;color:var(--muted);font-size:13px;line-height:1.5}
+@media(min-width:520px){.sheet{border-radius:22px;margin-bottom:4vh}.modal{align-items:center}}

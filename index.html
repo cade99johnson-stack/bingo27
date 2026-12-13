@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BINGO27 — Make Your 2027 Bingo Card</title>
+<meta name="description" content="Build your 2027 goal bingo card in 60 seconds. 200+ tiles, niche decks, your 2027 Player archetype, and a shareable card. Free, no account.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo">BINGO27</div>
+    <p class="tagline">Your <b>2027 goal bingo card</b> — build it, post it, live it.<br>Free · No account · 60 seconds</p>
+  </header>
+
+  <div class="controls">
+    <button id="shuffle" class="pink">🎲 Destiny Shuffle</button>
+    <button id="export" class="teal">⬇ Export My Card (PNG)</button>
+  </div>
+
+  <section class="cardShell" aria-label="Your 2027 bingo card">
+    <div class="cardHead"><span class="brand">BINGO27</span><span class="yr">★ 2027 EDITION ★</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="cardFoot"><span id="cardMeta">Tap any tile to swap it</span><a href="https://cade99johnson-stack.github.io/bingo27/"><b>cade99johnson-stack.github.io/bingo27</b></a></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">One-tap niche decks</h2>
+    <p>Built for your exact life. Tap a deck to load a hand-picked card for that life — swap any tile you don't love, or hit Destiny Shuffle for a fresh mix.</p>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Which 2027 Player are you?</h2>
+    <p>Three questions. One trading-card verdict. Screenshot it, post it, argue about it.</p>
+    <div id="quizQs"></div>
+    <button id="reveal" style="width:100%">Reveal My Player Card</button>
+    <div class="playerCard" id="playerCard">
+      <div class="inner">
+        <div class="icon" id="pIcon">⚡</div>
+        <div class="ptag" id="pTag">THE SPRINTER</div>
+        <p class="pline" id="pLine"></p>
+        <div class="ptrait" id="pTrait"></div>
+      </div>
+    </div>
+    <div class="controls" style="margin-top:14px"><button id="export2" class="ghost">⬇ Export Card With My Player</button></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Play it with your group chat</h2>
+    <p>Everything is more fun (and more likely to actually happen) when your people are playing too.</p>
+    <button id="groupBtn" class="teal">Create a Group Room Code</button>
+    <p id="groupOut" style="margin-top:10px"></p>
+    <div class="stub"><b>How group mode works today:</b> you get a room code, and everyone builds &amp; exports their own card to the chat. A live shared group page is planned for a future update.</div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Want the full 2027 system? BINGO27 Pro is live</h2>
+    <p>You made the card. Now finish it. <b style="color:var(--ink)">BINGO27 Pro</b> is the printable system behind this free Card Maker — it turns your 24 tiles into weekly moves, habit trackers, and monthly resets. Instant download, print at home, no subscription. Pick your tier:</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tierHead"><span class="tierName">Pro</span><span class="tierPrice">$29</span></div>
+        <p class="tierTag">For solo players who want their card to survive February.</p>
+        <ul>
+          <li><b>90-Day Sprint System</b> (PDF, 64 pages, printable) — 2027 year-at-a-glance, the tile-sorting method, Q1 week-by-week plan pages (Weeks 1–13), monthly resets, quarterly sprint pages for Q2–Q4, a year-end finale scorecard, and a seed page for your 2028 card</li>
+          <li><b>Habit tracker suite</b> — 13 weekly tracker pages keyed to your tiles</li>
+          <li><b>The Mark the Tile ritual page</b></li>
+          <li><b>Bonus: weekly-review prompt pack</b> — 8 prompts for journaling or any AI assistant</li>
+          <li><b>Phone wallpaper pack</b> — 6 branded 1080×1920 wallpapers</li>
+        </ul>
+        <a class="proBtn" href="https://cadejohnson3.gumroad.com/l/rckrpo" target="_blank" rel="noopener">Get Pro — $29</a>
+      </div>
+      <div class="tier featured">
+        <div class="tierHead"><span class="tierName">Pro + Group Host Kit</span><span class="tierPrice">$49</span></div>
+        <p class="tierTag">Everything in Pro, plus everything you need to run BINGO27 with your people.</p>
+        <ul>
+          <li><b>Group Host Kit</b> (PDF, 8 pages, printable) — how to run a BINGO27 night in 60–90 minutes, and keep a group checking in all year</li>
+          <li><b>Official scoring rules</b> — tiles, rows, Golden Tiles, and blackouts, with three monthly leaderboard titles</li>
+          <li><b>Printable leaderboard poster + score sheets</b></li>
+          <li><b>Friendly stakes rules</b> — loser-buys-coffee and the chore jar: never a money pool, opt-in only, anyone can pass</li>
+        </ul>
+        <a class="proBtn pink" href="https://cadejohnson3.gumroad.com/l/rckrpo" target="_blank" rel="noopener">Get Pro + Host Kit — $49</a>
+      </div>
+      <div class="tier">
+        <div class="tierHead"><span class="tierName">All-In</span><span class="tierPrice">$79</span></div>
+        <p class="tierTag">Everything in Pro + Host Kit, plus the complete deck library.</p>
+        <ul>
+          <li><b>The 300-Tile Expansion Library</b> (PDF, 28 pages, printable) — all 12 niche decks, each with a full 24-tile list and a ready-to-play 5×5 card grid</li>
+          <li>The 8 launch decks: Nurse · Teacher · New Parent · Runner · Broke-to-Budget · Creator · Student · Couple</li>
+          <li><b>4 Pro-only decks:</b> Job Hunter · Sober-Curious · Small Business · Gamer</li>
+          <li><b>12 Golden Tiles</b> — wildcard upgrades you can swap into any card, once per quarter</li>
+          <li>A blank card page for building a fully custom deck</li>
+        </ul>
+        <a class="proBtn teal" href="https://cadejohnson3.gumroad.com/l/rckrpo" target="_blank" rel="noopener">Go All-In — $79</a>
+      </div>
+    </div>
+    <p style="margin-bottom:0">Brand-new product (launched December 2026) — no reviews yet, and we'd rather show you exactly what's inside than decorate this with quotes we don't have. Not what you expected? Contact us through Gumroad within 14 days of purchase for a full refund.</p>
+  </section>
+
+  <footer>
+    BINGO27 · Make your own at <a href="https://cade99johnson-stack.github.io/bingo27/"><b>cade99johnson-stack.github.io/bingo27</b></a><br>
+    Free. No account, no email — your card never leaves your phone unless you post it.
+  </footer>
+</div>
+
+<!-- Tile picker modal -->
+<div class="modal" id="modal" role="dialog" aria-label="Pick a tile">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Swap this tile</h2>
+      <button id="closeModal" class="ghost small">✕ Close</button>
+    </div>
+    <input type="text" id="search" placeholder="Search 200+ tiles… (try 'money', 'trip', 'run')">
+    <div class="row" id="catChips"></div>
+    <div class="tileList" id="tileList"></div>
+    <h3 style="margin:18px 0 4px;font-size:15px">…or write your own</h3>
+    <input type="text" id="customTile" maxlength="90" placeholder="e.g. Finally learn to surf in March">
+    <button id="customBtn" style="width:100%">Use My Custom Tile</button>
+  </div>
+</div>
+
+<script src="tiles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
